@@ -1,7 +1,7 @@
 {
   "name": "set-intersection",
   "version": "1.0.0",
-  "description": "Console application that computes the intersection of two sets using Shell sort and binary search algorithms.",
+  "description": "Console application that computes the intersection of two sets using Shell Sort and Binary Search algorithms.",
   "main": "index.js",
   "directories": {
     "doc": "docs",
