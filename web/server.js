@@ -16,7 +16,16 @@ let server = http.createServer((req, res) => {
     res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
     res.setHeader('Cross-Origin-Embedder-Policy', 'require-corp');
 
-    let filePath = path.join(__dirname, req.url == '/' ? 'index.html' : req.url);
+    let rootDir = path.resolve(__dirname);
+    let safeUrl = decodeURIComponent(req.url.split('?')[0]);
+    let filePath = path.resolve(rootDir, '.' + (safeUrl == '/' ? '/index.html' : safeUrl));
+
+    if (!filePath.startsWith(rootDir + path.sep)) {
+        res.writeHead(403);
+        res.end('Forbidden');
+        return;
+    }
+
     let ext = path.extname(filePath);
 
     let cacheControl;

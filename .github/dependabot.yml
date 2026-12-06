@@ -1,26 +1,15 @@
 version: 2
 updates:
   - package-ecosystem: "npm"
-    directory: "/"
+    directories:
+      - "/"
+      - "/web"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
     groups:
-      npm-root-minor-patch:
-        patterns:
-          - "*"
-        update-types:
-          - "minor"
-          - "patch"
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
-
-  - package-ecosystem: "npm"
-    directory: "/web"
-    schedule:
-      interval: "weekly"
-    groups:
-      npm-web-minor-patch:
+      npm-minor-patch:
         patterns:
           - "*"
         update-types:
