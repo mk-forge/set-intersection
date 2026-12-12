@@ -1,4 +1,4 @@
-let http = require('http');
+let https = require('https');
 let fs = require('fs');
 let path = require('path');
 
@@ -12,7 +12,12 @@ let mimeTypes = {
     '.svg': 'image/svg+xml'
 };
 
-let server = http.createServer((req, res) => {
+let tlsOptions = {
+    key: fs.readFileSync(path.resolve(__dirname, 'key.pem')),
+    cert: fs.readFileSync(path.resolve(__dirname, 'cert.pem'))
+};
+
+let server = https.createServer(tlsOptions, (req, res) => {
     res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
     res.setHeader('Cross-Origin-Embedder-Policy', 'require-corp');
 
@@ -48,5 +53,5 @@ let server = http.createServer((req, res) => {
 });
 
 server.listen(8000, () => {
-    console.log('Server running at http://localhost:8000');
+    console.log('Server running at https://localhost:8000');
 });
