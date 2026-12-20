@@ -35,17 +35,17 @@ Console application that computes the intersection of two sets using Shell Sort 
 
 Default files:
 ```sh
-make && .\set_intersection.exe
+make && (set_intersection.exe || ./set_intersection)
 ```
 
 Custom files:
 ```sh
-make && .\set_intersection.exe input1.txt input2.txt output.txt
+make && (set_intersection.exe data/MediumSetA.txt data/MediumSetB.txt intersection.txt || ./set_intersection data/MediumSetA.txt data/MediumSetB.txt intersection.txt)
 ```
 
 Help:
 ```sh
-make && .\set_intersection.exe --help
+make && (set_intersection.exe --help || ./set_intersection --help)
 ```
 
 ## Tests

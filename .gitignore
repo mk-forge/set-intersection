@@ -427,3 +427,8 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+*.exe
+set_intersection
+test_intersection
+intersection.txt
